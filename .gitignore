@@ -1,0 +1,53 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio cache/options
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# ReSharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.resharper
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# Rider
+.idea/
+*.sln.iml
+
+# User-specific files
+*.VisualStudio.xml
+
+# Local environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Test Results
+TestResults/
+coverage/
+
+# Build logs
+msbuild.log
+msbuild.err
+msbuild.wrn
