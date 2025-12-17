@@ -1,6 +1,5 @@
 ﻿using DocumentReader.Repositories;
 using DocumentReader.Services;
-using DocumentReader.Utilities;
 
 namespace DocumentReader;
 
@@ -17,11 +16,11 @@ public static class Program
     private static async Task RunApplicationAsync()
     {
         // "Регистрируем" сервисы
-        var cache = new DocumentCache();
         var repository = new DocumentSqlServerRepository();
-        var documentService = new DocumentService(cache, repository);
+        var documentService = new DocumentService(repository);
+        var documentCachedService = new DocumentCachedService(documentService);
         var editorFactory = new EditorFactoryService();
-        var editorService = new EditorService(documentService, editorFactory);
+        var editorService = new EditorService(documentCachedService, editorFactory);
         var menu = new ApplicationMenu(editorService);
 
         await menu.RunAsync();
